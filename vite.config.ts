@@ -3,9 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  server: {
-    port: 5175,
-    strictPort: true,
-    open: true,
+  build: {
+    assetsInlineLimit: 160000, // inline small logos directly into bundle
   },
 });
