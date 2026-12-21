@@ -13,9 +13,25 @@ export class ProfileService {
       this.repository.saveProfile(DEFAULT_FASHION_FIRE_PROFILE);
       return DEFAULT_FASHION_FIRE_PROFILE;
     }
+
+    const codeTime = Date.parse(DEFAULT_FASHION_FIRE_PROFILE.updatedAt) || 0;
+    const savedTime = Date.parse(saved.updatedAt) || 0;
+
+    if (codeTime > savedTime) {
+      this.repository.saveProfile(DEFAULT_FASHION_FIRE_PROFILE);
+      return DEFAULT_FASHION_FIRE_PROFILE;
+    }
+
+    const savedLogo = saved.logoUrl?.trim() ?? '';
+    const resolvedLogo =
+      savedLogo && !savedLogo.startsWith('data:')
+        ? savedLogo
+        : DEFAULT_FASHION_FIRE_PROFILE.logoUrl;
+
     return {
       ...DEFAULT_FASHION_FIRE_PROFILE,
       ...saved,
+      logoUrl: resolvedLogo,
     };
   }
 
