@@ -12,5 +12,5 @@ export const DEFAULT_FASHION_FIRE_PROFILE: BrandProfile = {
   googleMapsUrl: 'https://maps.app.goo.gl/hETL1oQxnsBXmi9BA',
   googleReviewsUrl: 'https://g.page/r/CQUSdhfGoqSaEBM/review',
   websiteUrl: '',
-  updatedAt: '2026-12-21T14:00:00.000Z',
+  updatedAt: '2026-12-21T14:11:00.000Z',
 };

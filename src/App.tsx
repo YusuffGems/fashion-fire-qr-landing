@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import fashionFireLogo from './Logo/Fashion-Fire-3D-Logo11.png';
 import { BrandHeader } from './components/BrandHeader';
 import { LinkCard } from './components/LinkCard';
 import { QrModal } from './components/QrModal';
@@ -22,6 +23,12 @@ export const App: React.FC = () => {
   const [isSetupOpen, setIsSetupOpen] = useState(false);
 
   const publicLandingUrl = getPublicLandingUrl();
+
+  useEffect(() => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = fashionFireLogo;
+  }, []);
 
   const handleLinkSelect = (link: SocialLinkConfig) => {
     void trackClick(link.id, link.platform, link.url);

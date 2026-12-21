@@ -46,25 +46,24 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({
       <OrbitalMensWearRing />
 
       <div className="group relative z-10 h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-gradient-to-tr from-brand-ember via-brand-gold to-amber-200 p-[3px] shadow-xl shadow-brand-ember/25">
-        <div className="relative h-full w-full overflow-hidden rounded-full bg-brand-card flex flex-col items-center justify-center">
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-white flex flex-col items-center justify-center">
           {hasLogo ? (
             <img
-              key={trimmedLogo}
               src={trimmedLogo}
               alt={`${brandName} logo`}
               loading="eager"
               decoding="async"
               fetchPriority="high"
               onError={() => setFailedUrl(trimmedLogo)}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain p-1 [transform:translateZ(0)]"
             />
           ) : (
-            <>
+            <div className="flex h-full w-full flex-col items-center justify-center bg-brand-card">
               <Flame className="h-9 w-9 sm:h-10 sm:w-10 text-brand-ember fill-brand-ember/20" />
               <span className="mt-0.5 text-xs font-bold tracking-[0.22em] text-brand-gold">
                 FF39
               </span>
-            </>
+            </div>
           )}
 
           {editable && (
@@ -104,4 +103,4 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({
       )}
     </div>
   );
-};
+};  
