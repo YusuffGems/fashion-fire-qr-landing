@@ -22,10 +22,13 @@ export class ProfileService {
       return DEFAULT_FASHION_FIRE_PROFILE;
     }
 
-    return {
+    const merged: BrandProfile = {
       ...DEFAULT_FASHION_FIRE_PROFILE,
       ...saved,
+      logoUrl: saved.logoUrl?.trim() ? saved.logoUrl : DEFAULT_FASHION_FIRE_PROFILE.logoUrl,
     };
+
+    return merged;
   }
 
   updateProfile(draft: BrandProfile): ValidationResult<BrandProfile> {

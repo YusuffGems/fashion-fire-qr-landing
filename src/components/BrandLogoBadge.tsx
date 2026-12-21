@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Camera, Flame } from 'lucide-react';
 import { LogoUploadService } from '../services/logoUploadService';
 import { OrbitalMensWearRing } from './OrbitalMensWearRing';
@@ -18,13 +18,10 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const uploadService = useMemo(() => new LogoUploadService(), []);
-  const [imageFailed, setImageFailed] = useState(false);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
-  useEffect(() => {
-    setImageFailed(false);
-  }, [logoUrl]);
-
-  const hasValidLogo = Boolean(logoUrl.trim()) && !imageFailed;
+  const trimmedLogo = logoUrl.trim();
+  const hasValidLogo = Boolean(trimmedLogo) && failedUrl !== trimmedLogo;
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -32,7 +29,7 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({
 
     const result = await uploadService.processLogoFile(file);
     if (result.success && result.dataUrl) {
-      setImageFailed(false);
+      setFailedUrl(null);
       onLogoChange(result.dataUrl);
     }
 
@@ -52,9 +49,10 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({
         <div className="relative h-full w-full overflow-hidden rounded-full bg-brand-card flex flex-col items-center justify-center">
           {hasValidLogo ? (
             <img
-              src={logoUrl}
+              key={trimmedLogo}
+              src={trimmedLogo}
               alt={`${brandName} logo`}
-              onError={() => setImageFailed(true)}
+              onError={() => setFailedUrl(trimmedLogo)}
               className="h-full w-full object-cover"
             />
           ) : (
