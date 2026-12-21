@@ -19,11 +19,9 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const uploadService = useMemo(() => new LogoUploadService(), []);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
 
   const trimmedLogo = logoUrl.trim();
   const hasLogo = Boolean(trimmedLogo) && failedUrl !== trimmedLogo;
-  const isLoaded = loadedUrl === trimmedLogo;
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -32,7 +30,6 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({
     const result = await uploadService.processLogoFile(file);
     if (result.success && result.dataUrl) {
       setFailedUrl(null);
-      setLoadedUrl(null);
       onLogoChange(result.dataUrl);
     }
 
@@ -51,29 +48,16 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({
       <div className="group relative z-10 h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-gradient-to-tr from-brand-ember via-brand-gold to-amber-200 p-[3px] shadow-xl shadow-brand-ember/25">
         <div className="relative h-full w-full overflow-hidden rounded-full bg-brand-card flex flex-col items-center justify-center">
           {hasLogo ? (
-            <>
-              {!isLoaded && (
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 animate-pulse bg-zinc-900 flex flex-col items-center justify-center"
-                >
-                  <Flame className="h-7 w-7 text-brand-gold/70" />
-                </div>
-              )}
-              <img
-                key={trimmedLogo}
-                src={trimmedLogo}
-                alt={`${brandName} logo`}
-                loading="eager"
-                decoding="sync"
-                fetchPriority="high"
-                onLoad={() => setLoadedUrl(trimmedLogo)}
-                onError={() => setFailedUrl(trimmedLogo)}
-                className={`h-full w-full object-cover transition-opacity duration-150 ${
-                  isLoaded ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            </>
+            <img
+              key={trimmedLogo}
+              src={trimmedLogo}
+              alt={`${brandName} logo`}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              onError={() => setFailedUrl(trimmedLogo)}
+              className="h-full w-full object-cover"
+            />
           ) : (
             <>
               <Flame className="h-9 w-9 sm:h-10 sm:w-10 text-brand-ember fill-brand-ember/20" />
