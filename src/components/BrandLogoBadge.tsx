@@ -49,14 +49,16 @@ export const BrandLogoBadge: React.FC<BrandLogoBadgeProps> = ({
         <div className="relative h-full w-full overflow-hidden rounded-full bg-white flex flex-col items-center justify-center">
           {hasLogo ? (
             <img
-              src={trimmedLogo}
-              alt={`${brandName} logo`}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              onError={() => setFailedUrl(trimmedLogo)}
-              className="h-full w-full object-contain p-1 [transform:translateZ(0)]"
-            />
+  src={trimmedLogo}
+  alt={`${brandName} logo`}
+  width={128}
+  height={128}
+  loading="eager"
+  decoding="sync"
+  fetchPriority="high"
+  onError={() => setFailedUrl(trimmedLogo)}
+  className="h-full w-full object-contain p-1"
+/>
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-brand-card">
               <Flame className="h-9 w-9 sm:h-10 sm:w-10 text-brand-ember fill-brand-ember/20" />
