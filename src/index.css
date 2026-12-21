@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #0e0e10;
+    color: #f4f4f5;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes ffOrbitRing {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ffOrbitCounter {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes ffBadgeGlow {
+  0%, 100% {
+    border-color: rgba(63, 63, 70, 0.75);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    border-color: rgba(212, 175, 55, 0.85);
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.28);
+  }
+}
+
+.ff-orbit-ring {
+  animation: ffOrbitRing 28s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.ff-orbit-counter {
+  animation: ffOrbitCounter 28s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.ff-badge-glow {
+  animation: ffBadgeGlow 4.5s ease-in-out infinite;
+}
